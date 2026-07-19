@@ -65,7 +65,7 @@ class _PostListScreenState extends State<PostListScreen> {
                     ? const Icon(Icons.person, size: 16)
                     : null,
               ),
-              onPressed: () => context.go('/profile'),
+              onPressed: () => context.push('/profile'),
             ),
             IconButton(
               icon: const Icon(Icons.logout),
@@ -80,7 +80,7 @@ class _PostListScreenState extends State<PostListScreen> {
       ),
       floatingActionButton: authProvider.isLoggedIn
           ? FloatingActionButton(
-              onPressed: () => context.go('/post/new'),
+              onPressed: () => context.push('/post/new'),
               child: const Icon(Icons.add),
             )
           : null,

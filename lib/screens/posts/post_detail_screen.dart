@@ -22,6 +22,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   List<Uint8List> _newCommentImages = [];
   int _imagePickerResetKey = 0;
 
+  CommentProvider? _commentProvider; // add this
+
   @override
   void initState() {
     super.initState();
@@ -32,10 +34,15 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _commentProvider = context.read<CommentProvider>(); // capture safely here
+  }
+
+  @override
   void dispose() {
     _commentController.dispose();
-    // Clear stale comments so the next post detail visited starts fresh
-    context.read<CommentProvider>().clear();
+    _commentProvider?.clear(); // use the saved reference, not context.read
     super.dispose();
   }
 
@@ -121,7 +128,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
           if (isOwner) ...[
             IconButton(
               icon: const Icon(Icons.edit),
-              onPressed: () => context.go('/post/${widget.postId}/edit'),
+              onPressed: () => context.push('/post/${widget.postId}/edit'),
             ),
             IconButton(
               icon: const Icon(Icons.delete_outline),

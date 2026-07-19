@@ -77,15 +77,17 @@ class _PostFormScreenState extends State<PostFormScreen> {
     }
 
     if (success && mounted) {
-      // Refresh the list so the change is visible immediately
-      await postProvider.fetchPosts(refresh: true);
-      if (mounted) {
-        if (widget.isEditing) {
-          context.go('/post/${widget.postId}');
-        } else {
-          context.go('/');
-        }
+      if (widget.isEditing) {
+        await postProvider.fetchPostById(
+          widget.postId!,
+        ); // refresh currentPost first
+        if (mounted) context.pop();
+      } else {
+        context.go('/');
       }
+      postProvider.fetchPosts(
+        refresh: true,
+      ); // refresh the list in the background
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
