@@ -258,6 +258,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                         ),
                         const SizedBox(height: 8),
                         ImagePickerGrid(
+                          key: ValueKey(_imagePickerResetKey),
                           onNewImagesChanged: (images) =>
                               _newCommentImages = images,
                           onExistingImageRemoved: (_) {},
